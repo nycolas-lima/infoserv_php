@@ -27,6 +27,10 @@
 
                     <div class="modal-body col-auto">
                         <form class="form-control form-control-lg" method="POST">
+                            <div>
+                                <label for="idPessoa">ID</label>
+                                <input disabled aria disabled="true" readonly aria-readonly="true" class="form-control" type="text" id="idPessoa" name="idPessoa" value="">
+                            </div>
 
                             <div>
                                 <label for="nome">Nome</label>
@@ -43,6 +47,7 @@
                                 <input class="form-control" type="text" id="telefone" name="telefone" value="">
                             </div>
 
+                            <input hidden aria-hidden="true" disabled aria disabled="true" readonly aria-readonly="true" class="form-control" type="text" id="idPessoaCsrf" name="idPessoaCsrf" value="">
                         </form>
                     </div>
 
@@ -68,37 +73,7 @@
 
         <?php else: ?>
 
-            <table id="tabelaPessoas" class="table table-striped table-light table-hover rounded-3 overflow-hidden w-auto">
-
-                <tr>
-                    <th>ID</th>
-                    <th>Nome</th>
-                    <th>E-mail</th>
-                    <th>Telefone</th>
-                    <th>Ações</th>
-                </tr>
-
-                <?php foreach ($dados as $pessoa): ?>
-
-                    <tr>
-                        <td><?= escapar($pessoa->getId()) ?></td>
-                        <td><?= escapar($pessoa->getNome()) ?></td>
-                        <td><?= escapar($pessoa->getEmail()) ?></td>
-                        <td><?= escapar($pessoa->getTelefone()) ?></td>
-
-                        <td>
-                            <button value="<?= escapar($pessoa->getId()) ?>" type="button" class="btn btn-warning btnEditar">
-                                Editar
-                            </button>
-
-                            <button value="<?= escapar($pessoa->getId()) ?>" type="button" class="btn btn-danger btnExcluir">
-                                Excluir
-                            </button>
-                        </td>
-                    </tr>
-
-                <?php endforeach; ?>
-
+            <table id="tabelaPessoas" class="table table-striped table-hover rounded-3 overflow-hidden w-auto">
             </table>
 
         <?php endif; ?>
