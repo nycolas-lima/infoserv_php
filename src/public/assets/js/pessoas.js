@@ -1,11 +1,11 @@
 $(document).ready(function () {
-
-    const urlBase = "http://localhost/infoserv_php/";
-    const urlListarPessoas = urlBase + "pessoas";
+    const rotaPessoaJSON = "/pessoas/listar";
+    const urlListarPessoas = baseURL + rotaPessoaJSON;
 
     $.get(urlListarPessoas).done(function(response) {
-        // montarTabela(response);
-        console.log("Listar Pessoas: " + JSON.stringify(response));
+
+        const tableHtml = renderizarTabela(response);
+        $("#tabelaPessoas").html(tableHtml);
 
     }).fail(function(error) {
         console.log("Deu erro: " + JSON.stringify(error));
@@ -19,12 +19,17 @@ $(document).ready(function () {
 
     $("#tabelaPessoas").on("click", ".btnEditar", function() {
 
-        var id = $(this).val();
+        const id = $(this).val();
+
+        const pessoaEditarUrl = `/pessoas/${id}/editar`;
+        const urleditarPessoa = baseURL + pessoaEditarUrl;
 
         $("#tituloModal").text("Editar Pessoa");
 
-        $.get(urlListarPessoas + "/js").done(function(dados) {
-            console.log(dados);
+        $.get(urleditarPessoa).done(function(response) {
+
+            const tableHtml = renderizarTabela(response);
+            $("#tabelaPessoas").html(tableHtml);
 
         }).fail(function(error) {
             console.log("Deu erro: " + JSON.stringify(error));
@@ -42,5 +47,65 @@ $(document).ready(function () {
         $(this).closest("tr").remove();
 
     });
+
+    function renderizarTabela(pessoas) {
+        const tabelaHead = `
+            <thead>
+                ${criarCabecalho()}
+            </thead>
+        `;
+
+        const tabelaBody = `
+            <tbody>
+                ${criarCorpoTabela(pessoas)}
+            </tbody>
+        `;
+
+        const tabelaHtml = `
+            ${tabelaHead}
+            ${tabelaBody}
+        `;
+
+        return tabelaHtml;
+    }
+
+    function criarCabecalho() {
+        const cabecalhoHtml = `
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+            </tr>
+        ; `
+
+        return cabecalhoHtml;
+    }
+
+    function criarCorpoTabela(pessoas){
+        let corpoHtml = "";
+
+        for (const pessoa of pessoas) [
+            corpoHtml += `
+             <tr>
+                <td>${pessoa.id}</td>
+                <td>${pessoa.nome}</td>
+                <td>${pessoa.email}</td>
+                <td>${pessoa.telefone}</td>
+                <td>
+                    <button value="${pessoa.id}" type="button" class="btn btn-warning btnEditar">
+                        Editar
+                    </button>
+                    <button value="${pessoa.id}" type="button" class="btn btn-danger btnExcluir">
+                        Excluir
+                    </button>
+                </td>
+            </tr>
+            `
+        ]
+
+        return corpoHtml;
+    }
 
 });
